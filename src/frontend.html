@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{SITE_NAME}}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fira+Code:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://vjs.zencdn.net/8.3.0/video-js.css" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M12.5 3.17l7.5 4.17c.31.17.5.5.5.86v8.33c0 .36-.19.69-.5.86l-7.5 4.17c-.31.17-.69.17-1 0l-7.5-4.17c-.31-.17-.5-.5-.5-.86V8.2c0-.36.19-.69.5-.86l7.5-4.17c.31-.17.69-.17 1 0z'/></svg>">
+    <script src="https://vjs.zencdn.net/8.3.0/video.min.js"></script>
+    <style>
+        :root {
+            --bg-base: #000000; --bg-surface: #0b0b0b; --bg-element: #111111; --bg-hover: #1a1a1a; --bg-active: #222222;
+            --border-low: #141414; --border-med: #222222; --border-high: #333333;
+            --text-primary: #ffffff; --text-secondary: #999999; --text-muted: #555555; --text-faint: #333333;
+            --accent: #ffffff; --font-ui: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace;
+            --ui-scale: 1; --font-size-base: 13px; --radius: 6px; --transition: 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="one-dark"] {
+            --bg-base: #282c34; --bg-surface: #21252b; --bg-element: #2c313a; --bg-hover: #3e4451; --bg-active: #323842;
+            --border-low: #181a1f; --border-med: #181a1f; --border-high: #abb2bf33;
+            --text-primary: #abb2bf; --text-secondary: #828997; --text-muted: #5c6370; --text-faint: #3e4451; --accent: #61afef;
+        }
+        [data-theme="nord"] {
+            --bg-base: #2e3440; --bg-surface: #3b4252; --bg-element: #434c5e; --bg-hover: #4c566a; --bg-active: #3b4252;
+            --border-low: #242933; --border-med: #434c5e; --border-high: #4c566a;
+            --text-primary: #eceff4; --text-secondary: #d8dee9; --text-muted: #616e88; --text-faint: #434c5e; --accent: #88c0d0;
+        }
+        [data-theme="dracula"] {
+            --bg-base: #282a36; --bg-surface: #1e1f29; --bg-element: #44475a; --bg-hover: #6272a4; --bg-active: #44475a;
+            --border-low: #191a21; --border-med: #44475a; --border-high: #6272a4;
+            --text-primary: #f8f8f2; --text-secondary: #bd93f9; --text-muted: #6272a4; --text-faint: #44475a; --accent: #ff79c6;
+        }
+        [data-theme="mocha"] {
+            --bg-base: #1e1e2e; --bg-surface: #181825; --bg-element: #313244; --bg-hover: #45475a; --bg-active: #585b70;
+            --border-low: #11111b; --border-med: #313244; --border-high: #45475a;
+            --text-primary: #cdd6f4; --text-secondary: #bac2de; --text-muted: #7f849c; --text-faint: #585b70; --accent: #cba6f7;
+        }
+        [data-theme="gruvbox-dark"] {
+            --bg-base: #282828; --bg-surface: #1d2021; --bg-element: #3c3836; --bg-hover: #504945; --bg-active: #665c54;
+            --border-low: #1d2021; --border-med: #3c3836; --border-high: #504945;
+            --text-primary: #ebdbb2; --text-secondary: #d5c4a1; --text-muted: #928374; --text-faint: #7c6f64; --accent: #fabd2f;
+        }
+        [data-theme="tokyo-night"] {
+            --bg-base: #1a1b26; --bg-surface: #16161e; --bg-element: #24283b; --bg-hover: #2f3549; --bg-active: #414868;
+            --border-low: #15161e; --border-med: #24283b; --border-high: #414868;
+            --text-primary: #a9b1d6; --text-secondary: #9aa5ce; --text-muted: #565f89; --text-faint: #414868; --accent: #7aa2f7;
+        }
+        [data-theme="oceanic-next"] {
+            --bg-base: #1b2b34; --bg-surface: #16242c; --bg-element: #343d46; --bg-hover: #4f5b66; --bg-active: #65737e;
+            --border-low: #16242c; --border-med: #343d46; --border-high: #4f5b66;
+            --text-primary: #d8dee9; --text-secondary: #c0c5ce; --text-muted: #65737e; --text-faint: #4f5b66; --accent: #6699cc;
+        }
+        [data-theme="zed-light"] {
+            --bg-base: #ffffff; --bg-surface: #f6f6f6; --bg-element: #f0f0f0; --bg-hover: #e0e0e0; --bg-active: #d0d0d0;
+            --border-low: #eeeeee; --border-med: #dddddd; --border-high: #cccccc;
+            --text-primary: #111111; --text-secondary: #444444; --text-muted: #888888; --text-faint: #aaaaaa; --accent: #000000;
+        }
+        [data-theme="one-light"] {
+            --bg-base: #fafafa; --bg-surface: #f0f0f0; --bg-element: #e5e5e6; --bg-hover: #dadae0; --bg-active: #c8c8d0;
+            --border-low: #eaeaeb; --border-med: #dbdbdc; --border-high: #9d9d9f;
+            --text-primary: #383a42; --text-secondary: #696c77; --text-muted: #a0a1a7; --text-faint: #d0d0d0; --accent: #4078f2;
+        }
+        [data-theme="solarized"] {
+            --bg-base: #fdf6e3; --bg-surface: #eee8d5; --bg-element: #e4decb; --bg-hover: #d6cfbc; --bg-active: #c9c1ac;
+            --border-low: #eee8d5; --border-med: #93a1a144; --border-high: #586e7566;
+            --text-primary: #586e75; --text-secondary: #657b83; --text-muted: #839496; --text-faint: #93a1a1; --accent: #268bd2;
+        }
+        [data-theme="github-light"] {
+            --bg-base: #ffffff; --bg-surface: #f6f8fa; --bg-element: #eff1f3; --bg-hover: #e1e4e8; --bg-active: #d1d5da;
+            --border-low: #e1e4e8; --border-med: #d1d5da; --border-high: #959da5;
+            --text-primary: #24292e; --text-secondary: #444d56; --text-muted: #6a737d; --text-faint: #959da5; --accent: #0366d6;
+        }
+        [data-theme="latte"] {
+            --bg-base: #eff1f5; --bg-surface: #e6e9ef; --bg-element: #ccd0da; --bg-hover: #bcc0cc; --bg-active: #acb0be;
+            --border-low: #dce0e8; --border-med: #ccd0da; --border-high: #acb0be;
+            --text-primary: #4c4f69; --text-secondary: #5c5f77; --text-muted: #6c6f85; --text-faint: #9ca0b0; --accent: #1e66f5;
+        }
+        [data-theme="everforest-light"] {
+            --bg-base: #fdf6e3; --bg-surface: #f3ead3; --bg-element: #e8dfc4; --bg-hover: #ddd5bb; --bg-active: #d3cbb2;
+            --border-low: #e8dfc4; --border-med: #d3cbb2; --border-high: #939f91;
+            --text-primary: #5c6a72; --text-secondary: #859289; --text-muted: #939f91; --text-faint: #a6b0a0; --accent: #8da101;
+        }
+        [data-theme="rose-pine-dawn"] {
+            --bg-base: #faf4ed; --bg-surface: #fffaf3; --bg-element: #f2e9e1; --bg-hover: #ebe1d7; --bg-active: #e1d8ce;
+            --border-low: #f2e9e1; --border-med: #dfdad9; --border-high: #cecacd;
+            --text-primary: #575279; --text-secondary: #797593; --text-muted: #9893a5; --text-faint: #b4b0bf; --accent: #d7827e;
+        }
+        [data-theme="ayu-light"] {
+            --bg-base: #fafafa; --bg-surface: #f2f2f2; --bg-element: #e6e6e6; --bg-hover: #d9d9d9; --bg-active: #cccccc;
+            --border-low: #f2f2f2; --border-med: #e6e6e6; --border-high: #abb2bf;
+            --text-primary: #5c6166; --text-secondary: #8a9199; --text-muted: #abb2bf; --text-faint: #d0d0d0; --accent: #ff9940;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        
+        body {
+            background-color: var(--bg-base); color: var(--text-primary);
+            font-family: var(--font-ui); font-size: calc(var(--font-size-base) * var(--ui-scale));
+            -webkit-font-smoothing: antialiased; height: 100vh; display: flex; flex-direction: column;
+            overflow: hidden; transition: background-color var(--transition), color var(--transition);
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-high); border-radius: 10px; }
+
+        header {
+            height: calc(44px * var(--ui-scale)); background: var(--bg-base); border-bottom: 1px solid var(--border-med);
+            display: flex; align-items: center; padding: 0 calc(12px * var(--ui-scale)); justify-content: space-between; z-index: 100; flex-shrink: 0;
+        }
+
+        .logo-area {
+            display: flex; align-items: center; gap: calc(10px * var(--ui-scale));
+            color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 1.1em; letter-spacing: -0.02em;
+        }
+        .logo-area i { font-size: 0.9em; color: var(--text-muted); }
+
+        .search-area { flex: 1; max-width: calc(400px * var(--ui-scale)); margin: 0 calc(20px * var(--ui-scale)); position: relative; }
+        #search-input {
+            width: 100%; background: var(--bg-surface); border: 1px solid var(--border-med); border-radius: var(--radius);
+            padding: calc(5px * var(--ui-scale)) calc(10px * var(--ui-scale)) calc(5px * var(--ui-scale)) calc(30px * var(--ui-scale));
+            color: var(--text-primary); font-family: var(--font-ui); font-size: 0.95em; transition: var(--transition);
+        }
+        #search-input:focus { border-color: var(--border-high); background: var(--bg-element); }
+        .search-icon { position: absolute; left: calc(10px * var(--ui-scale)); top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85em; }
+
+        .actions { display: flex; gap: calc(4px * var(--ui-scale)); align-items: center; }
+        .icon-btn {
+            width: calc(28px * var(--ui-scale)); height: calc(28px * var(--ui-scale));
+            display: flex; align-items: center; justify-content: center; border-radius: 4px;
+            cursor: pointer; color: var(--text-secondary); border: 1px solid transparent; transition: var(--transition); background: transparent;
+        }
+        .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-med); }
+        .icon-btn.active { background: var(--bg-active); color: var(--text-primary); border-color: var(--border-high); }
+
+        .layout { display: flex; flex: 1; overflow: hidden; }
+
+        aside { width: calc(200px * var(--ui-scale)); background: var(--bg-surface); border-right: 1px solid var(--border-med); display: flex; flex-direction: column; flex-shrink: 0; }
+
+        .section-label { padding: calc(12px * var(--ui-scale)) calc(14px * var(--ui-scale)) calc(4px * var(--ui-scale)); font-size: 0.8em; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+        .nav-link {
+            display: flex; align-items: center; gap: calc(8px * var(--ui-scale)); padding: calc(6px * var(--ui-scale)) calc(14px * var(--ui-scale));
+            color: var(--text-secondary); text-decoration: none; font-size: 1em; cursor: pointer; transition: var(--transition);
+        }
+        .nav-link:hover { color: var(--text-primary); background: var(--bg-hover); }
+        .nav-link.active { color: var(--text-primary); background: var(--bg-active); border-left: calc(2px * var(--ui-scale)) solid var(--accent); }
+        .nav-link i { font-size: 1.1em; width: 1.1em; text-align: center; opacity: 0.6; }
+
+        main { flex: 1; display: flex; flex-direction: column; background: var(--bg-base); overflow: hidden; }
+
+        .view-controls { height: calc(36px * var(--ui-scale)); border-bottom: 1px solid var(--border-low); display: flex; align-items: center; padding: 0 calc(16px * var(--ui-scale)); justify-content: space-between; background: var(--bg-base); }
+        .breadcrumb { display: flex; align-items: center; gap: calc(6px * var(--ui-scale)); font-size: 0.95em; color: var(--text-muted); }
+        .breadcrumb span { cursor: pointer; transition: color var(--transition); }
+        .breadcrumb span:hover { color: var(--text-secondary); }
+        .breadcrumb .current { color: var(--text-secondary); font-weight: 500; }
+
+        #sort-select {
+            background: var(--bg-surface); border: 1px solid var(--border-med); color: var(--text-secondary);
+            font-size: 0.85em; cursor: pointer; font-family: inherit; padding: calc(4px * var(--ui-scale)) calc(10px * var(--ui-scale));
+            border-radius: var(--radius); outline: none; transition: var(--transition); width: calc(100px * var(--ui-scale));
+            appearance: none; background-repeat: no-repeat; background-position: right calc(6px * var(--ui-scale)) center;
+            background-size: calc(10px * var(--ui-scale)); padding-right: calc(24px * var(--ui-scale));
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23888888'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        }
+        #sort-select:hover { border-color: var(--border-high); color: var(--text-primary); background: var(--bg-element); }
+
+        .file-scroller { flex: 1; overflow-y: auto; background: var(--bg-base); }
+        .file-container { display: flex; flex-direction: column; }
+        .item { cursor: pointer; transition: var(--transition); color: var(--text-secondary); display: flex; align-items: center; }
+        .item:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+        .view-list .item { padding: calc(4px * var(--ui-scale)) calc(16px * var(--ui-scale)); gap: calc(12px * var(--ui-scale)); }
+        .view-list .item .meta { display: none; }
+        .view-list .item .icon { width: 1.1em; text-align: center; font-size: 1.1em; color: var(--text-muted); }
+
+        .view-detailed .item { display: grid; grid-template-columns: calc(32px * var(--ui-scale)) 1fr calc(100px * var(--ui-scale)) calc(120px * var(--ui-scale)); padding: calc(6px * var(--ui-scale)) calc(16px * var(--ui-scale)); border-bottom: 1px solid var(--border-low); }
+        .view-detailed .item .icon { text-align: center; font-size: 1.1em; color: var(--text-muted); }
+        .view-detailed .item .name { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: calc(12px * var(--ui-scale)); }
+        .view-detailed .item .meta { font-family: var(--font-mono); font-size: 0.85em; color: var(--text-muted); text-align: right; }
+        .view-detailed .item:hover .meta { color: var(--text-secondary); }
+
+        .view-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(140px * var(--ui-scale)), 1fr)); gap: calc(12px * var(--ui-scale)); padding: calc(20px * var(--ui-scale)); }
+        .view-grid .item { flex-direction: column; padding: calc(16px * var(--ui-scale)); background: var(--bg-surface); border: 1px solid var(--border-med); border-radius: var(--radius); text-align: center; gap: calc(12px * var(--ui-scale)); }
+        .view-grid .item:hover { border-color: var(--border-high); transform: translateY(-1px); background: var(--bg-element); }
+        .view-grid .item .icon { font-size: 2.5em; color: var(--text-muted); }
+        .view-grid .item .name { color: var(--text-primary); font-size: 0.95em; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        #settings-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; backdrop-filter: blur(8px); }
+        .settings-window { background: var(--bg-surface); border: 1px solid var(--border-high); border-radius: 8px; width: 90%; max-width: calc(550px * var(--ui-scale)); margin: calc(50px * var(--ui-scale)) auto; display: flex; flex-direction: column; box-shadow: 0 30px 60px rgba(0,0,0,0.5); overflow: hidden; }
+        .settings-header { padding: calc(16px * var(--ui-scale)) calc(20px * var(--ui-scale)); border-bottom: 1px solid var(--border-med); display: flex; justify-content: space-between; align-items: center; color: var(--text-primary); }
+        .settings-content { padding: calc(24px * var(--ui-scale)); display: flex; flex-direction: column; gap: calc(24px * var(--ui-scale)); overflow-y: auto; max-height: 80vh; }
+        .setting-group { display: flex; flex-direction: column; gap: calc(10px * var(--ui-scale)); }
+        .setting-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 0.05em; }
+        
+        select, input[type="range"] { width: 100%; background: var(--bg-base); border: 1px solid var(--border-med); color: var(--text-primary); padding: calc(8px * var(--ui-scale)); border-radius: 4px; font-family: inherit; font-size: 13px; }
+        input[type="range"] { padding: 0; height: calc(6px * var(--ui-scale)); -webkit-appearance: none; cursor: pointer; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale)); background: var(--accent); border-radius: 50%; }
+
+        .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(10px * var(--ui-scale)); }
+        .theme-opt { height: calc(48px * var(--ui-scale)); border-radius: 4px; border: 2px solid transparent; cursor: pointer; transition: 0.1s; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; }
+        .theme-opt:hover { border-color: var(--border-high); }
+        .theme-opt.active { border-color: var(--accent); }
+        .theme-opt .dot { width: calc(12px * var(--ui-scale)); height: calc(12px * var(--ui-scale)); border-radius: 50%; margin-bottom: calc(4px * var(--ui-scale)); border: 1px solid rgba(128,128,128,0.2); }
+
+        .theme-opt[data-theme="default"] { background: #000; color: #fff; }
+        .theme-opt[data-theme="one-dark"] { background: #282c34; color: #abb2bf; }
+        .theme-opt[data-theme="nord"] { background: #2e3440; color: #eceff4; }
+        .theme-opt[data-theme="dracula"] { background: #282a36; color: #bd93f9; }
+        .theme-opt[data-theme="mocha"] { background: #1e1e2e; color: #cdd6f4; }
+        .theme-opt[data-theme="gruvbox-dark"] { background: #282828; color: #ebdbb2; }
+        .theme-opt[data-theme="tokyo-night"] { background: #1a1b26; color: #a9b1d6; }
+        .theme-opt[data-theme="oceanic-next"] { background: #1b2b34; color: #d8dee9; }
+        .theme-opt[data-theme="zed-light"] { background: #fff; color: #000; }
+        .theme-opt[data-theme="one-light"] { background: #fafafa; color: #383a42; }
+        .theme-opt[data-theme="solarized"] { background: #fdf6e3; color: #586e75; }
+        .theme-opt[data-theme="github-light"] { background: #fff; color: #24292e; }
+        .theme-opt[data-theme="latte"] { background: #eff1f5; color: #4c4f69; }
+        .theme-opt[data-theme="everforest-light"] { background: #fdf6e3; color: #5c6a72; }
+        .theme-opt[data-theme="rose-pine-dawn"] { background: #faf4ed; color: #575279; }
+        .theme-opt[data-theme="ayu-light"] { background: #fafafa; color: #5c6166; }
+
+        #preview-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; padding: calc(30px * var(--ui-scale)); backdrop-filter: blur(5px); }
+        .preview-window { background: var(--bg-base); border: 1px solid var(--border-high); border-radius: 8px; width: 100%; height: 100%; max-width: calc(1300px * var(--ui-scale)); margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,0.5); }
+        .preview-header { height: calc(44px * var(--ui-scale)); padding: 0 calc(16px * var(--ui-scale)); border-bottom: 1px solid var(--border-med); display: flex; justify-content: space-between; align-items: center; background: var(--bg-surface); color: var(--text-primary); }
+        .preview-main { flex: 1; display: flex; background: var(--bg-base); overflow: hidden; }
+        .preview-pane { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bg-base); }
+        .preview-pane img, .preview-pane video, .preview-pane iframe { max-width: 100%; max-height: 100%; border: none; }
+        .code-container { width: 100%; height: 100%; padding: calc(24px * var(--ui-scale)); font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: var(--text-secondary); background: var(--bg-surface); overflow: auto; white-space: pre-wrap; }
+        .preview-info { width: calc(280px * var(--ui-scale)); border-left: 1px solid var(--border-med); padding: calc(20px * var(--ui-scale)); display: flex; flex-direction: column; gap: calc(20px * var(--ui-scale)); background: var(--bg-surface); flex-shrink: 0; }
+        
+        .copy-input-group { display: flex; gap: calc(4px * var(--ui-scale)); }
+        .copy-input-group input { flex: 1; background: var(--bg-base); border: 1px solid var(--border-med); color: var(--text-secondary); padding: calc(6px * var(--ui-scale)) calc(10px * var(--ui-scale)); border-radius: 4px; font-size: 12px; }
+        .mini-btn { background: var(--bg-element); border: 1px solid var(--border-med); color: var(--text-primary); padding: calc(4px * var(--ui-scale)) calc(10px * var(--ui-scale)); border-radius: 4px; cursor: pointer; font-size: 11px; transition: var(--transition); }
+        .mini-btn:hover { background: var(--bg-hover); border-color: var(--border-high); }
+
+        .group-label { display: block; font-size: 10px; text-transform: uppercase; color: var(--text-muted); margin-bottom: calc(6px * var(--ui-scale)); font-weight: 700; letter-spacing: 0.1em; }
+        .group-val { font-size: 12.5px; color: var(--text-secondary); margin-bottom: calc(4px * var(--ui-scale)); }
+        .primary-btn { width: 100%; background: var(--text-primary); color: var(--bg-base); border: none; padding: calc(8px * var(--ui-scale)); border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 12px; transition: var(--transition); text-align: center; text-decoration: none; display: block; }
+
+        footer { height: calc(22px * var(--ui-scale)); background: var(--bg-base); border-top: 1px solid var(--border-med); display: flex; align-items: center; padding: 0 calc(10px * var(--ui-scale)); font-size: calc(11px * var(--ui-scale)); color: var(--text-muted); justify-content: space-between; }
+        .status-left { display: flex; gap: calc(12px * var(--ui-scale)); }
+        .status-right a { color: var(--text-secondary); text-decoration: none; }
+        
+        .skeleton { height: calc(32px * var(--ui-scale)); border-bottom: 1px solid var(--border-low); opacity: 0.1; animation: blink 2s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 0.05; } 50% { opacity: 0.15; } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/" class="logo-area"><i class="fas fa-cube"></i> {{SITE_NAME}}</a>
+        <div class="search-area">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search project assets...">
+        </div>
+        <div class="actions">
+            <div style="display: flex; border: 1px solid var(--border-med); border-radius: 4px; padding: 2px; margin-right: 8px;">
+                <button class="icon-btn" id="btn-view-list" onclick="setViewMode('list')" title="List View"><i class="fas fa-list"></i></button>
+                <button class="icon-btn" id="btn-view-grid" onclick="setViewMode('grid')" title="Grid View"><i class="fas fa-th-large"></i></button>
+                <button class="icon-btn" id="btn-view-detailed" onclick="setViewMode('detailed')" title="Detailed View"><i class="fas fa-table"></i></button>
+            </div>
+            <button class="icon-btn" onclick="openSettings()"><i class="fas fa-sliders-h"></i></button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside>
+            <div class="section-label">Explorer</div>
+            <div class="nav-link active" onclick="setFilter('all')"><i class="far fa-copy"></i> All Assets</div>
+            <div class="nav-link" onclick="setFilter('video')"><i class="fas fa-circle-play"></i> Videos</div>
+            <div class="nav-link" onclick="setFilter('image')"><i class="fas fa-image"></i> Images</div>
+            <div class="nav-link" onclick="setFilter('doc')"><i class="fas fa-file-lines"></i> Documents</div>
+            <div class="section-label" style="margin-top: 20px;">System</div>
+            <div class="nav-link" onclick="openSettings()"><i class="fas fa-gear"></i> Preferences</div>
+        </aside>
+
+        <main>
+            <div class="view-controls">
+                <div class="breadcrumb" id="breadcrumb"><span>Home</span></div>
+                <select id="sort-select" onchange="setSort(this.value)">
+                    <option value="name">Name</option>
+                    <option value="size">Size</option>
+                    <option value="modifiedTime">Date</option>
+                </select>
+            </div>
+            <div class="file-scroller">
+                <div id="file-list" class="file-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="status-left">
+            <span id="status-items">0 items</span>
+            <span id="status-total-size">0 B</span>
+        </div>
+        <div class="status-right">
+            {{FOOTER_TEXT}} <a href="{{DEV_LINK}}" target="_blank">{{DEV_NAME}}</a>
+        </div>
+    </footer>
+
+    <div id="settings-modal">
+        <div class="settings-window">
+            <div class="settings-header">
+                <div style="font-weight: 600; font-size: 14px;">Settings</div>
+                <button class="icon-btn" onclick="closeSettings()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="settings-content">
+                <div class="setting-group">
+                    <label class="setting-label">Dark Themes</label>
+                    <div class="theme-grid" id="dark-themes"></div>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">Light Themes</label>
+                    <div class="theme-grid" id="light-themes"></div>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">UI Font Family</label>
+                    <select id="set-font-ui" onchange="setFont('ui', this.value)">
+                        <option value="'Inter', sans-serif">Inter</option>
+                        <option value="'Roboto', sans-serif">Roboto</option>
+                        <option value="system-ui">System UI</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">Code Font Family</label>
+                    <select id="set-font-mono" onchange="setFont('mono', this.value)">
+                        <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                        <option value="'Fira Code', monospace">Fira Code</option>
+                        <option value="monospace">Monospace</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">Font Size (<span id="val-font-size">13</span>px)</label>
+                    <input type="range" min="10" max="20" value="13" oninput="setFontSize(this.value)">
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">UI Scale (<span id="val-ui-scale">1.0</span>x)</label>
+                    <input type="range" min="0.8" max="1.5" step="0.1" value="1.0" oninput="setUIScale(this.value)">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="preview-modal">
+        <div class="preview-window">
+            <div class="preview-header">
+                <div class="preview-title" id="preview-title">untitled.dat</div>
+                <div style="display: flex; gap: 4px;">
+                    <button class="icon-btn" onclick="navigatePreview(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="icon-btn" onclick="navigatePreview(1)"><i class="fas fa-chevron-right"></i></button>
+                    <button class="icon-btn" onclick="closePreview()" style="margin-left: 8px;"><i class="fas fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="preview-main">
+                <div class="preview-pane" id="preview-stage"></div>
+                <div class="preview-info">
+                    <div class="info-group">
+                        <label class="group-label">Direct Link</label>
+                        <div class="copy-input-group">
+                            <input type="text" id="link-raw" readonly>
+                            <button class="mini-btn" onclick="copyToClipboard('link-raw')">Copy</button>
+                        </div>
+                    </div>
+                    <div class="info-group"><a href="#" id="download-btn" class="primary-btn">Download Asset</a></div>
+                    <div class="info-group" style="margin-top: auto;">
+                        <label class="group-label">Properties</label>
+                        <div class="group-val" id="meta-type" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">Type: -</div>
+                        <div class="group-val" id="meta-size" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">Size: -</div>
+                        <div class="group-val" id="meta-mod" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">Mod: -</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin;
+        const ACCESS_KEY = "";
+        const fileListEl = document.getElementById('file-list');
+        
+        const THEMES = [
+            { id: 'default', name: 'Zed', type: 'dark', dot: '#fff' },
+            { id: 'one-dark', name: 'One', type: 'dark', dot: '#61afef' },
+            { id: 'nord', name: 'Nord', type: 'dark', dot: '#88c0d0' },
+            { id: 'dracula', name: 'Drac', type: 'dark', dot: '#ff79c6' },
+            { id: 'mocha', name: 'Mocha', type: 'dark', dot: '#cba6f7' },
+            { id: 'gruvbox-dark', name: 'Gruv', type: 'dark', dot: '#fabd2f' },
+            { id: 'tokyo-night', name: 'Tokyo', type: 'dark', dot: '#7aa2f7' },
+            { id: 'oceanic-next', name: 'Ocean', type: 'dark', dot: '#6699cc' },
+            { id: 'zed-light', name: 'Zed', type: 'light', dot: '#000' },
+            { id: 'one-light', name: 'One', type: 'light', dot: '#4078f2' },
+            { id: 'solarized', name: 'Solar', type: 'light', dot: '#268bd2' },
+            { id: 'github-light', name: 'GitHub', type: 'light', dot: '#0366d6' },
+            { id: 'latte', name: 'Latte', type: 'light', dot: '#1e66f5' },
+            { id: 'everforest-light', name: 'Ever', type: 'light', dot: '#8da101' },
+            { id: 'rose-pine-dawn', name: 'Rose', type: 'light', dot: '#d7827e' },
+            { id: 'ayu-light', name: 'Ayu', type: 'light', dot: '#ff9940' }
+        ];
+
+        let currentFiles = [], filteredFiles = [], previewIdx = -1, vjsPlayer = null;
+        let navigationStack = [{id: 'root', name: 'Home'}];
+        let filterType = 'all', sortType = 'name', viewMode = 'detailed';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderThemeOptions();
+            loadSettings();
+            const urlParams = new URLSearchParams(window.location.search);
+            fetchFiles(urlParams.get('folderId') || 'root', 'Home');
+            window.addEventListener('keydown', e => {
+                if (e.key === 'Escape') { closePreview(); closeSettings(); }
+                if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); document.getElementById('search-input').focus(); }
+            });
+        });
+
+        function renderThemeOptions() {
+            const darkGrid = document.getElementById('dark-themes');
+            const lightGrid = document.getElementById('light-themes');
+            THEMES.forEach(t => {
+                const opt = document.createElement('div');
+                opt.className = 'theme-opt';
+                opt.dataset.theme = t.id;
+                opt.onclick = () => setTheme(t.id);
+                opt.innerHTML = `<div class="dot" style="background:${t.dot}"></div>${t.name}`;
+                (t.type === 'dark' ? darkGrid : lightGrid).appendChild(opt);
+            });
+        }
+
+        async function fetchFiles(id = 'root', name = 'Home', skipState = false) {
+            if (!navigationStack.find(i => i.id === id)) navigationStack.push({id, name});
+            if (!skipState) {
+                const url = new URL(window.location);
+                id === 'root' ? url.searchParams.delete('folderId') : url.searchParams.set('folderId', id);
+                window.history.pushState({id, name}, "", url);
+            }
+            renderBreadcrumb();
+            fileListEl.innerHTML = Array(15).fill('<div class="skeleton"></div>').join('');
+            try {
+                const url = new URL(`${API_URL}/api/list`);
+                url.searchParams.append('folderId', id);
+                if (ACCESS_KEY) url.searchParams.append('key', ACCESS_KEY);
+                const response = await fetch(url);
+                const data = await response.json();
+                currentFiles = data.files || [];
+                document.getElementById('status-items').innerText = `${currentFiles.length} items`;
+                document.getElementById('status-total-size').innerText = data.stats ? formatBytes(data.stats.totalSize) : '0 B';
+                renderFiles();
+            } catch (e) { fileListEl.innerHTML = `<div style="padding: 24px; color: var(--text-muted);">Failed: ${e.message}</div>`; }
+        }
+
+        function renderFiles() {
+            filteredFiles = currentFiles.filter(f => {
+                if (filterType === 'all') return true;
+                const m = f.mimeType.toLowerCase();
+                if (filterType === 'video') return m.startsWith('video/') || f.name.endsWith('.mkv');
+                if (filterType === 'image') return m.startsWith('image/');
+                if (filterType === 'doc') return !m.startsWith('video/') && !m.startsWith('image/') && !m.includes('folder');
+                return true;
+            });
+            filteredFiles.sort((a, b) => {
+                const isDirA = a.mimeType.includes('folder'), isDirB = b.mimeType.includes('folder');
+                if (isDirA && !isDirB) return -1; if (!isDirA && isDirB) return 1;
+                let vA = a[sortType], vB = b[sortType];
+                if (sortType === 'size') { vA = parseInt(a.size || 0); vB = parseInt(b.size || 0); }
+                return vA < vB ? -1 : 1;
+            });
+            if (filteredFiles.length === 0) { fileListEl.innerHTML = `<div style="padding: 24px; color: var(--text-muted); font-size: 12px;">No assets found.</div>`; return; }
+            fileListEl.innerHTML = filteredFiles.map((f, i) => `
+                <div class="item" onclick="handleItemClick(${i})">
+                    <div class="icon"><i class="${getFileIcon(f)}"></i></div>
+                    <div class="name">${f.name}</div>
+                    <div class="meta size">${f.mimeType.includes('folder') ? '--' : formatBytes(f.size)}</div>
+                    <div class="meta date">${new Date(f.modifiedTime).toLocaleDateString()}</div>
+                </div>
+            `).join('');
+        }
+
+        function handleItemClick(i) {
+            const f = filteredFiles[i];
+            if (f.mimeType.includes('folder')) fetchFiles(f.id, f.name);
+            else { previewIdx = i; showPreview(f); }
+        }
+
+        function renderBreadcrumb() {
+            document.getElementById('breadcrumb').innerHTML = navigationStack.map((item, idx) => {
+                const isLast = idx === navigationStack.length - 1;
+                return `<span class="${isLast ? 'current' : ''}" onclick="jumpToBreadcrumb(${idx})">${item.name}</span>${!isLast ? '<i class="fas fa-chevron-right" style="font-size: 8px; margin: 0 4px; opacity: 0.2;"></i>' : ''}`;
+            }).join('');
+        }
+
+        function jumpToBreadcrumb(idx) {
+            navigationStack = navigationStack.slice(0, idx + 1);
+            fetchFiles(navigationStack[idx].id, navigationStack[idx].name);
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode; localStorage.setItem('gcdn-view', mode);
+            fileListEl.className = `file-container view-${mode}`;
+            document.querySelectorAll('.actions .icon-btn').forEach(btn => btn.classList.remove('active'));
+            const btn = document.getElementById(`btn-view-${mode}`);
+            if (btn) btn.classList.add('active');
+            if (currentFiles.length > 0) renderFiles();
+        }
+
+        function setFilter(type) {
+            filterType = type;
+            localStorage.setItem('gcdn-filter', type);
+            document.querySelectorAll('.nav-link').forEach(l => {
+                if (l.innerText.toLowerCase().includes(type) || (type==='all' && l.innerText.toLowerCase().includes('assets'))) l.classList.add('active');
+                else l.classList.remove('active');
+            });
+            if (currentFiles.length > 0) renderFiles();
+        }
+
+        function setSort(val) {
+            sortType = val;
+            localStorage.setItem('gcdn-sort', val);
+            if (currentFiles.length > 0) renderFiles();
+        }
+
+        function openSettings() { document.getElementById('settings-modal').style.display = 'block'; }
+        function closeSettings() { document.getElementById('settings-modal').style.display = 'none'; }
+        
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            localStorage.setItem('gcdn-theme', theme);
+            document.querySelectorAll('.theme-opt').forEach(opt => {
+                if (opt.dataset.theme === theme) opt.classList.add('active');
+                else opt.classList.remove('active');
+            });
+        }
+
+        function setFont(type, font) {
+            document.documentElement.style.setProperty(`--font-${type}`, font);
+            localStorage.setItem(`gcdn-font-${type}`, font);
+        }
+
+        function setFontSize(size) {
+            document.documentElement.style.setProperty('--font-size-base', size + 'px');
+            document.getElementById('val-font-size').innerText = size;
+            localStorage.setItem('gcdn-font-size', size);
+        }
+
+        function setUIScale(scale) {
+            document.documentElement.style.setProperty('--ui-scale', scale);
+            document.getElementById('val-ui-scale').innerText = parseFloat(scale).toFixed(1);
+            localStorage.setItem('gcdn-ui-scale', scale);
+        }
+
+        function loadSettings() {
+            const theme = localStorage.getItem('gcdn-theme') || 'default';
+            setTheme(theme);
+
+            ['ui', 'mono'].forEach(t => {
+                const font = localStorage.getItem(`gcdn-font-${t}`);
+                if (font) {
+                    document.documentElement.style.setProperty(`--font-${t}`, font);
+                    document.getElementById(`set-font-${t}`).value = font;
+                }
+            });
+
+            const fontSize = localStorage.getItem('gcdn-font-size') || '13';
+            setFontSize(fontSize);
+            document.querySelector('input[oninput="setFontSize(this.value)"]').value = fontSize;
+
+            const uiScale = localStorage.getItem('gcdn-ui-scale') || '1.0';
+            setUIScale(uiScale);
+            document.querySelector('input[oninput="setUIScale(this.value)"]').value = uiScale;
+
+            const savedView = localStorage.getItem('gcdn-view') || 'detailed';
+            setViewMode(savedView);
+
+            sortType = localStorage.getItem('gcdn-sort') || 'name';
+            document.getElementById('sort-select').value = sortType;
+
+            const savedFilter = localStorage.getItem('gcdn-filter') || 'all';
+            setFilter(savedFilter);
+        }
+
+        function showPreview(f) {
+            const rawUrl = `${API_URL}/api/raw/${f.id}/${encodeURIComponent(f.name)}`;
+            document.getElementById('preview-modal').style.display = 'block';
+            document.getElementById('preview-title').innerText = f.name;
+            document.getElementById('link-raw').value = rawUrl;
+            document.getElementById('download-btn').href = rawUrl;
+            
+            document.getElementById('meta-type').innerText = `Type: ${f.mimeType}`;
+            document.getElementById('meta-size').innerText = `Size: ${formatBytes(f.size)}`;
+            document.getElementById('meta-mod').innerText = `Mod: ${new Date(f.modifiedTime).toLocaleString()}`;
+
+            const stage = document.getElementById('preview-stage');
+            if (vjsPlayer) { vjsPlayer.dispose(); vjsPlayer = null; }
+            stage.innerHTML = '';
+            const m = f.mimeType.toLowerCase();
+            if (m.startsWith('video/') || f.name.endsWith('.mkv')) {
+                const v = document.createElement('video'); v.className = 'video-js vjs-big-play-centered vjs-fill';
+                stage.appendChild(v); vjsPlayer = videojs(v, { controls: true, autoplay: true, sources: [{ src: rawUrl }] });
+            } else if (m.startsWith('image/')) stage.innerHTML = `<img src="${rawUrl}">`;
+            else if (m.includes('pdf')) stage.innerHTML = `<iframe src="${rawUrl}"></iframe>`;
+            else if (isCode(f.name, m)) {
+                stage.innerHTML = '<div style="color:var(--text-muted);">Loading...</div>';
+                fetch(rawUrl).then(r => r.text()).then(t => { stage.innerHTML = `<div class="code-container">${escapeHtml(t)}</div>`; });
+            } else stage.innerHTML = `<div style="text-align:center; color:var(--text-muted);"><i class="fas fa-file-circle-question" style="font-size:32px; display:block;"></i>No Preview</div>`;
+        }
+
+        function closePreview() { document.getElementById('preview-modal').style.display = 'none'; if (vjsPlayer) vjsPlayer.dispose(); vjsPlayer = null; }
+        function navigatePreview(dir) {
+            let n = previewIdx + dir;
+            if (n >= 0 && n < filteredFiles.length) {
+                if (filteredFiles[n].mimeType.includes('folder')) return navigatePreview(dir > 0 ? dir + 1 : dir - 1);
+                previewIdx = n; showPreview(filteredFiles[n]);
+            }
+        }
+
+        function getFileIcon(f) {
+            const m = f.mimeType.toLowerCase();
+            if (m.includes('folder')) return 'far fa-folder';
+            if (m.startsWith('video/')) return 'far fa-circle-play';
+            if (m.startsWith('image/')) return 'far fa-image';
+            if (isCode(f.name, m)) return 'far fa-file-code';
+            return 'far fa-file';
+        }
+        function isCode(n, m) { return m.startsWith('text/') || /\.(js|ts|py|html|css|md|json|yml|sh|c|cpp|rs|go|java|toml)$/i.test(n); }
+        function formatBytes(b) { if (!b) return '0 B'; const i = Math.floor(Math.log(b)/Math.log(1024)); return (b/Math.pow(1024,i)).toFixed(1) + ' ' + ['B','KB','MB','GB','TB'][i]; }
+        function escapeHtml(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+        function copyToClipboard(id) { const el = document.getElementById(id); el.select(); document.execCommand('copy'); }
+        
+        window.onpopstate = (e) => { if (e.state && e.state.id) { navigationStack = [{id: 'root', name: 'Home'}]; fetchFiles(e.state.id, e.state.name, true); } };
+        document.getElementById('search-input').oninput = (e) => {
+            const q = e.target.value.toLowerCase();
+            document.querySelectorAll('.item').forEach(el => { el.style.display = el.innerText.toLowerCase().includes(q) ? (viewMode==='grid'?'flex':(viewMode==='detailed'?'grid':'flex')) : 'none'; });
+        };
+    </script>
+</body>
+</html>
